@@ -61,12 +61,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .hero{position:absolute;inset:clamp(84px,12.6vh,130px) 16px auto;text-align:center;pointer-events:none}
 .eye{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,32px);margin:0;font-size:clamp(13px,1.25vw,20px);font-weight:600;letter-spacing:.3em;color:#77727f;line-height:1.4}
 .hero .eye::before,.hero .eye::after{content:"";width:clamp(28px,5vw,84px);height:1px;background:#1b172240}.eye span{margin-right:-.3em}
-/* 제목: We Hack Opportunities 가 앞글자만 남아 WHO 로 모인다. 키캡을 누르면 그 글자의 단어가 다시 펼쳐진다 */
-h1{margin:.16em 0 .34em;font-size:clamp(26px,min(8.3vw,6.4vh),62px);font-style:italic;font-weight:700;line-height:1.26;letter-spacing:-.025em;white-space:nowrap;transform:scale(1.42);transition:transform .9s cubic-bezier(.6,0,.15,1)}
-h1.full,h1.open{transform:none}h1 i{display:inline-block;transition:margin .9s cubic-bezier(.6,0,.15,1),color .3s}h1 b,h1 span{display:inline-block;vertical-align:top;font-weight:inherit}h1 i+i{margin-left:.03em}h1.full i+i,h1 i.lit+i,h1 i+i.lit{margin-left:.24em}
-h1 span{overflow:hidden;max-width:0;opacity:0;padding-right:.07em;margin-right:-.07em;transition:max-width .9s cubic-bezier(.6,0,.15,1),opacity .55s}h1.full span,h1 .lit span{max-width:var(--w,6em);opacity:1}
-h1 i.lit{color:#7a55f0}h1:not(.full) span{transition-duration:.6s,.35s}
-@media (min-width:760px){h1{font-size:clamp(34px,min(2.85vw,6vh),62px)}}
+/* 제목: WHO will change the world 에서 뒤가 접히고 WHO 만 남는다. 키캡에 손을 대면 그 글자에 색이 든다 */
+h1{margin:.16em 0 .34em;font-size:clamp(20px,min(6.95vw,6.4vh),62px);font-style:italic;font-weight:700;line-height:1.26;letter-spacing:-.025em;white-space:nowrap;transform:scale(1.7);transition:transform 1s cubic-bezier(.6,0,.15,1)}h1.full{transform:none}
+h1 i{display:inline-block;transition:color .3s}h1 i+i{margin-left:.02em}h1 i.lit{color:#7a55f0}
+h1 span{display:inline-block;vertical-align:top;overflow:hidden;max-width:0;opacity:0;margin-left:0;padding-right:.07em;margin-right:-.07em;transition:max-width 1s cubic-bezier(.6,0,.15,1),margin-left 1s cubic-bezier(.6,0,.15,1),opacity .6s}h1.full span{max-width:var(--w,11em);margin-left:.24em;opacity:1}
+@media (min-width:760px){h1{font-size:clamp(34px,min(2.85vw,6vh),62px);transform:scale(1.42)}}
 .hero p:last-child{margin:0;color:#5f5a6b;font-size:clamp(16px,1.16vw,21px);text-wrap:balance}
 .foot{position:absolute;inset:auto 16px max(18px,env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:6px;pointer-events:none}
 .foot p{margin:0;font-size:clamp(13px,1.02vw,17px);font-weight:600;letter-spacing:.3em;margin-right:-.3em;color:var(--mute);white-space:nowrap}
@@ -120,7 +119,7 @@ h2{margin:0;font-weight:750;line-height:1.08;letter-spacing:-.035em;font-size:cl
 
 <!-- 1. 메인 화면 -->
 <div class="hero" id="hero"><p class="eye"><span>UNIVERSITY CLUB</span></p>
-<h1 id="title" class="full" aria-label="WHO, We Hack Opportunities"><i id="wd0" aria-hidden="true"><b>W</b><span>e</span></i><i id="wd1" aria-hidden="true"><b>H</b><span>ack</span></i><i id="wd2" aria-hidden="true"><b>O</b><span>pportunities</span></i></h1>
+<h1 id="title" class="full" aria-label="WHO will change the world"><i id="wd0" aria-hidden="true">W</i><i id="wd1" aria-hidden="true">H</i><i id="wd2" aria-hidden="true">O</i><span aria-hidden="true">will change the world</span></h1>
 <p>호기심 많은 학생들이 모여 함께 배우고 만드는 동아리</p></div>
 <div class="foot" id="foot"><p>BUILD · LEARN · CREATE</p><button id="down" type="button" aria-label="아래로 내리기"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9 10 10L24 9"/></svg></button></div>
 
@@ -1072,8 +1071,7 @@ if(self.IntersectionObserver){const o=new IntersectionObserver(v=>v.forEach(x=>x
 
 // ==== 제목이 WHO 로 모이는 움직임 ====
 {const t=$('title'),size=()=>{const em=parseFloat(getComputedStyle(t).fontSize);t.querySelectorAll('span').forEach(e=>e.style.setProperty('--w',(e.scrollWidth/em+.02).toFixed(3)+'em'))};
- const gather=()=>t.classList.remove('full');(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{size();if(calm.matches||scrollY>innerHeight*.5)gather();else if(document.documentElement.classList.contains('intro'))addEventListener('who:text',()=>setTimeout(gather,1900),{once:true});else setTimeout(gather,1700)});
- new MutationObserver(()=>t.classList.toggle('open',!!t.querySelector('.lit'))).observe(t,{subtree:true,attributes:true,attributeFilter:['class']})}
+ const gather=()=>t.classList.remove('full');(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{size();if(calm.matches||scrollY>innerHeight*.5)gather();else if(document.documentElement.classList.contains('intro'))addEventListener('who:text',()=>setTimeout(gather,2300),{once:true});else setTimeout(gather,2100)});}
 // ==== 메뉴와 이동 ====
 let ride=0,tt=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)};const stop=()=>{cancelAnimationFrame(ride);ride=0};['wheel','touchstart'].forEach(n=>addEventListener(n,stop,{passive:true}));
 const goTo=(v,then)=>{stop();const from=scrollY,to=top_.getBoundingClientRect().top+scrollY+(top_.offsetHeight-stage.offsetHeight)*v/END;if(calm.matches){scrollTo(0,to);if(then)setTimeout(then,300);return}const ms=clamp(Math.abs(to-from)/innerHeight*520,900,4200);let t0;const f=n=>{t0??=n;const k=clamp((n-t0)/ms);scrollTo(0,from+(to-from)*k*k*(3-2*k));if(k<1)ride=requestAnimationFrame(f);else if(then)setTimeout(then,500)};ride=requestAnimationFrame(f)};
