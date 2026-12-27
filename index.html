@@ -923,8 +923,11 @@ let wakeUp=1;const place=(K,P,t,still,flo,i)=>{ // 자리 + 둥둥 떠다니기 
  K.mesh.quaternion.copy(qa);v3.set(0,0,(-30*K.press+12*K.hover)*u).applyQuaternion(qa);
  K.x=P.x+sx*(5+i*1.5)*m;K.y=P.y+sy*4+Math.sin(t*.72+i*1.25)*P.size*.034*flo;K.size=P.size;K.mesh.scale.setScalar(u);K.mesh.position.set(K.x/S,K.y/S,0).add(v3)};
 const spring=(K,to,dt)=>{const n=2;for(let k=0;k<n;k++){const f=(to-K.press)*420-K.pv*24;K.pv+=f*dt/n;K.press+=K.pv*dt/n}K.hover+=((K.over?1:0)-K.hover)*(1-Math.exp(-dt*9))};
+// 창 크기가 바뀌면 전체 길이도 바뀐다. 그때 보고 있던 장면을 그대로 지킨다
+let topH=0,seen=0,past=0;const keepPlace=()=>{const h=top_.offsetHeight,n=h-stage.offsetHeight,o=top_.getBoundingClientRect().top+scrollY;if(topH&&h!==topH)scrollTo({top:Math.round(o+n*seen/END+past),behavior:'instant'});topH=h;const y=scrollY-o;seen=n>0?clamp(y/n)*END:0;past=Math.max(0,y-n)};
 const frame=now=>{
  requestAnimationFrame(frame);const raw=(now-last)/1000||.016,dt=Math.min(.04,raw);last=now;place.dt=dt;if(document.hidden||!W)return;
+ keepPlace();
  if(ov>=1&&!closing)return; now0=now; // 다른 페이지가 다 열려 있으면 쉰다
  if(raw>.034&&raw<.5)slow++;else slow=Math.max(0,slow-1);if(slow>24&&Q>.5){Q*=.8;slow=0;build()}
  const still=calm.matches,goal=readScroll(),t=still?0:now/1000;s+=still?goal-s:(goal-s)*(1-Math.exp(-dt*9));if(Math.abs(goal-s)<.0008)s=goal;
