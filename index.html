@@ -722,9 +722,9 @@ void main(){vec2 p=u*(uS+uM);float d=sd(p),sh=.30*exp(-pow(max(sd(p+vec2(0.,uM*.
  vec3 c=mix(texture2D(uMap,clamp(p/uS*.5+.5,0.,1.)).rgb,vec3(1.),uW);c=mix(c,vec3(.86,.83,.94),smoothstep(-2.2,-.8,d)*.8);float a=in0+(1.-in0)*sh;c=mix(vec3(.42,.34,.66),c,in0/max(a,.001));gl_FragColor=vec4(c,a*uA);}`}),3)};
 const memos=MEMS.map(([n,a,b,,s,ink,icon])=>polaroid(n,a,b,'',{t:n,s,ink,icon}));
 let thinA=0;const thin=mesh(new T.BufferGeometry(),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uA:{value:1}},vertexShader:`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uA;void main(){gl_FragColor=vec4(.74,.68,.93,uA);}`}),2);
-const shots=STEPS.map((q,i)=>polaroid(q[1],q[5][1],'#ffffff',q[3],{lines:STEP_MORE[i].map(v=>v[0].replace(/ 세션$/,''))})),pop=[0,0,0];let shown=-1,chosen=false;
+let shown=-1,chosen=false;
 let rot=0,rotV=0,dragging=false,oi=-1,op=0,od=0,hv=0,A2=null;
-const inner=[thin,...orbits,...beads,...stairs,...memos,...shots],stepNow=KEYS[1].say.map(v=>v.clone()),stepTint=STEPS.map(q=>q[5].map(rgb));
+const inner=[thin,...orbits,...beads,...stairs,...memos],stepNow=KEYS[1].say.map(v=>v.clone()),stepTint=STEPS.map(q=>q[5].map(rgb));
 const card=i=>{if(shown===i)return;shown=i;const q=STEPS[i],c=$('stepcard');c.dataset.i=i;$('sc0').textContent='STEP 0'+(i+1);$('sc1').textContent=q[1];$('sc2').textContent=q[2];c.classList.remove('fresh');void c.offsetWidth;c.classList.add('fresh');[0,1,2].forEach(n=>$('st'+n).setAttribute('aria-pressed',n===i))};card(0);inner.forEach(m=>m.visible=false);
 let iv=0,it=0,hop=null,stand=-1,aim=2,whirl=0,whirlTo=0,A0=null,A1=null;const sink=[0,0,0],M4=()=>new T.Matrix4();
 const measure=()=>{ // 글 위치를 재서 3D 를 놓을 자리를 정한다
@@ -756,10 +756,7 @@ const insideFrame=(t,dt,still)=>{const el=$('in'+dk),sy0=el.scrollTop,K=KEYS[dk]
   stairs.forEach((m,i)=>{const v=rise(i);m.visible=v>.01;m.matrix.copy(M4().makeTranslation((A1.x+(i-1)*(w+gap))/S,(by-sink[i]*w)/S,0)).multiply(RX).multiply(SHR).multiply(M4().makeScale(w/S,w/S*Math.max(.001,v),w/S));m.matrixWorldNeedsUpdate=true;const near=hop?(hop.b===i||hop.a===i?1:0):stand===i?1:0,o=m.material.uniforms;o.uK.value.set(kx/S,near*(1-air*.75),w*.30/S);o.uOn.value+=((stand===i&&!hop?1:0)-o.uOn.value)*(1-Math.exp(-dt*7))});
   const P={x:kx,y:ky+ks*.52,size:ks,tilt:-24,roll:8-air*14,yaw:-2,spin:0};spring(K,K.held?1:0,dt);place(K,P,t,still,0,1);K.mesh.position.x=kx/S;K.mesh.position.z+=w*-.12/S;
   if(!chosen&&stand>=0)card(stand);
-  stepNow.forEach((c,n)=>c.lerp(stepTint[shown][n],still?1:1-Math.exp(-dt*5)));['uA','uB','uD'].forEach((q,n)=>K.uni[q].value.copy(stepNow[n]));
-  // 올라선 계단에서 활동 카드가 튀어나와 왼쪽 위 빈자리에 뜬다
-  shots.forEach((m,i)=>{const go=stand===i&&shown===i&&!hop;pop[i]=still?+go:clamp(pop[i]+(go?dt/.7:-dt/.28));const e=go?back1(pop[i]):ss(0,1,pop[i]),u=m.material.uniforms;m.visible=pop[i]>.01;if(!m.visible)return;const hw=w*(i===1?.64:.70)*Math.max(.05,e),hh=hw*.7,M=hw*.3;
-   m.position.set(mix(px(i),A1.x-w*(i===1?.90:.80),e)/S,(mix(top(i),by+w*(i===1?2.24:2.10),e)+(still?0:Math.sin(t*.8)*w*.025))/S,w*.34/S);m.quaternion.setFromEuler(ee.set(sy*-.10*flo,sx*.16*flo+(1-ss(0,1,pop[i]))*1.5,(-5+(still?0:Math.sin(t*.6)*1.6))*RAD));m.scale.set((hw+M)/S,(hh+M)/S,1);u.uS.value.set(hw,hh);u.uM.value=M;u.uRad.value=hw*.15;u.uA.value=ss(0,.35,pop[i])*ss(.2,.7,iv)})}
+  stepNow.forEach((c,n)=>c.lerp(stepTint[shown][n],still?1:1-Math.exp(-dt*5)));['uA','uB','uD'].forEach((q,n)=>K.uni[q].value.copy(stepNow[n]));}
 };
 const journey=(t,dt,sy0,K,still)=>{const e=still?1:ss(.05,1,iv),k=still?1:back1((iv-.05)/.95),cy=A2.cy+sy0,flo=still?0:1;
  if(od>0){if(op<1)op=clamp(op+dt/.62);else hv=clamp(hv+dt/1.05)}else if(od<0){if(hv>0)hv=clamp(hv-dt/.35);else op=clamp(op-dt/.5)}
@@ -881,6 +878,7 @@ const halls=(()=>{
   frame:(i,v,t,dt,still)=>{const e=still?1:ss(.05,.9,v),k=still?1:back1((v-.05)/.95);rooms[i](t,dt,e,k,still?0:1)},
   key:(i,d)=>{if(i===0)shotOn>=0?shotGo(d):goPj(pjNext+d,d);else if(i===1){if(li>=0)turn(d);else $('hall1').scrollBy({top:d*H*.5,behavior:'smooth'})}else goAw(d)}}
 })();
+const leftovers=[...inner,...halls.own]; // 안쪽 장면의 물체. 밖으로 나오면 모두 치운다
 // ==== 장면별 자리: x,y(가운데 기준 px), size(px), 기울기 tilt, 돌림 roll, 제자리돌림 yaw, 회전 spin ====
 let W=0,H=0,S=1,Q=1,dist=1,yo=0,cards=[],phone=false,s=0,spot=null;
 let dk=-1,dv=0,dd=0,wait=0,then=null; // 들어가는 키, 들어간 정도 0~1, 방향
@@ -983,7 +981,7 @@ const frame=now=>{
  if(go>=0&&bt>.16||closing){ov=clamp(ov+(closing?-dt/.5:dt/1.05));const R0=Math.hypot(innerWidth,innerHeight)*.72,cx=innerWidth/2+N.sx,cy=innerHeight/2-N.sy,k=ov**2.1;$('applypage').style.visibility=ov>0?'visible':'hidden';
   $('rim').style.clipPath=ov>=1?'none':holeAt(R0*k*(1.05+Math.abs(N.sx)/W)+ov*46,cx,cy);$('sheet').style.clipPath=ov>=1?'none':holeAt(Math.max(0,R0*k*(1.05+Math.abs(N.sx)/W)-4),cx,cy);$('formbox').style.transform=ov>=1?'none':`scale(${mix(.42,1,1-(1-ov)**2).toFixed(4)})`;
   if(ov>=1&&!closing)opened();if(ov<=0&&closing){closing=false;go=-1;demo=now}}
- if(dk>=0&&dv>=1)insideFrame(t,dt,still);else if(inner[0].visible||inner[6].visible)inner.forEach(m=>m.visible=false);
+ if(dk>=0&&dv>=1)insideFrame(t,dt,still);else for(const m of leftovers)if(m.visible)m.visible=false;
  R.clear();R.render(sc,cam)};
 const shadow=(K,P,a,dy,rx)=>{const m=K.shM;m.visible=a>.01;if(m.visible){m.position.set(K.x/S,(P.y-P.size*dy)/S,0);m.scale.set(P.size*rx/S*1.25,P.size*(K===N?.055:.10)/S*1.5,1);m.material.uniforms.uA.value=a}};
 new ResizeObserver(build).observe(cv);document.fonts?.ready.then(build);
@@ -992,7 +990,7 @@ const ready=()=>{if(N.burst)return;N.burst=mesh(shards(wide,cellsE,hitE,new T.Qu
 const soon=()=>(self.requestIdleCallback||(f=>setTimeout(f,900)))(ready,{timeout:4000});if(io<99)addEventListener('who:text',()=>setTimeout(soon,2200),{once:true});else soon();
 
 // ==== 누르기 ====
-const begin=()=>{if(sel>=0)pick(-1);rot=rotV=0;oi=-1;op=od=hv=0;chosen=false;pop.fill(0);iv=0;it=0;stand=-1;aim=2;hop=null;whirl=whirlTo=0;sink.fill(0)};
+const begin=()=>{if(sel>=0)pick(-1);rot=rotV=0;oi=-1;op=od=hv=0;chosen=false;iv=0;it=0;stand=-1;aim=2;hop=null;whirl=whirlTo=0;sink.fill(0)};
 dive={into:i=>{if(dk>=0||ov>0)return;if(calm.matches)return dive.now(i);begin();dk=i;dv=0;dd=1;wait=.13;KEYS[i].held=false;KEYS[i].pv+=16},
  now:i=>{begin();dk=i;dv=1;dd=calm.matches?0:1;if(calm.matches){iv=1;entered(i)}},
  out:f=>{if(dk<0||dd<0)return;then=f||null;left();if(calm.matches){const e=$('in'+dk).style;e.visibility='hidden';$('veil').style.visibility='hidden';$('head').style.opacity=1;$('head').style.visibility='visible';dk=-1;dv=iv=0;if(then){then();then=null}return}dd=-1},
