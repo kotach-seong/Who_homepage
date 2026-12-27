@@ -222,6 +222,7 @@ h2{margin:0;font-weight:750;line-height:1.08;letter-spacing:-.035em;font-size:cl
 #lensui{position:absolute;inset:0;pointer-events:none}#lensui .arr{pointer-events:auto;position:absolute;top:calc(50% - 24px);left:max(6px,calc(50vw - 560px))}#lensui #lensr{left:auto;right:max(6px,calc(50vw - 560px))}#lensui .x{top:16px;left:auto;right:16px;margin:0}
 .mid{text-align:center}.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:clamp(4px,1vh,12px);font-size:18px;font-variant-numeric:tabular-nums}.pager button{display:grid;place-content:center;width:48px;height:48px;border-radius:50%}.pager button:hover{background:#fff}.pager svg{width:22px;height:22px}
 .sheet2{width:min(100% - 44px,860px);margin:0 auto;padding:clamp(34px,8vh,84px) 0 clamp(70px,12vh,130px)}.sheet2 h3{margin:0 0 .8em;font-size:clamp(26px,2.6vw,40px);font-weight:750;letter-spacing:-.03em}
+#infoW dd{text-wrap:balance}.ask{margin-bottom:clamp(52px,10vh,104px);word-break:keep-all;text-wrap:pretty}.sheet2 .ask h3{margin:0 0 .5em;font-size:clamp(31px,4.3vw,60px);line-height:1.2}.ask p{max-width:40em;margin:0;font-size:clamp(16.5px,1.25vw,19px);line-height:1.8;color:#4b4557}.ask p+p{margin-top:.9em}.ask .lead{margin-bottom:1.5em;font-size:clamp(19px,1.75vw,26px);font-weight:650;line-height:1.55;letter-spacing:-.02em;color:#1b1722}
 @media (min-width:900px){.hubH{display:grid;grid-template:auto minmax(0,1fr) minmax(0,auto) minmax(0,1fr)/minmax(0,4fr) minmax(0,7fr);column-gap:4vw}.hubH .bar{grid-column:1/-1}.htxt{grid-area:2/1;align-self:end}.stepui{grid-area:3/1;margin-top:clamp(16px,4vh,44px)}.hubH .room{grid-area:2/2/5/3}}
 @media (min-width:900px) and (max-height:860px){.hubH{grid-template-rows:auto minmax(0,1fr) auto minmax(0,.16fr)}.stepui{margin-top:clamp(12px,3vh,30px)}.pills{margin-bottom:6px}}
 @media (min-width:760px) and (max-width:899px) and (max-height:480px){.hubH{display:grid;grid-template:auto minmax(0,1fr) minmax(0,auto) minmax(0,1fr)/minmax(0,4fr) minmax(0,7fr);column-gap:4vw}.hubH .bar{grid-column:1/-1}.htxt{grid-area:2/1;align-self:end}.stepui{grid-area:3/1;margin-top:clamp(16px,4vh,44px)}.hubH .room{grid-area:2/2/5/3}}
@@ -244,7 +245,8 @@ dt{color:var(--mute);font-size:clamp(15px,1.1vw,19px)}dd{margin:0;font-weight:60
 <div class="hub" id="hub0"><div class="bar"><button class="back" type="button" data-back><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9H2.500M8 3.500 2.500 9 8 14.500"/></svg>BACK</button><span>01 — IDENTITY</span></div><div class="room"></div>
 <button class="orb" id="orb0" type="button">PASSION<small>열정</small></button><button class="orb" id="orb1" type="button">CHALLENGE<small>도전</small></button><button class="orb" id="orb2" type="button">TOGETHER<small>함께</small></button><button class="orb" id="orb3" type="button">GROWTH<small>성장</small></button>
 <div class="idtxt" id="idtxt"><div class="swap" id="swap" aria-live="polite"><h2 id="inh0" tabindex="-1">Who are we?</h2><p id="val1">서로 다른 사람들이 모여 하나의 가능성을 만들다.</p><p id="val2">원을 누르면 우리가 중요하게 여기는 가치가 나와요</p></div><p class="words">PASSION · CHALLENGE · TOGETHER · GROWTH</p></div></div>
-<div class="sheet2"><h3>WHO 한눈에 보기</h3><dl id="infoW"></dl><button class="onward" type="button" data-next="0">H 키캡으로 이어 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 8h13M9.500 3l5 5-5 5"/></svg></button></div>
+<div class="sheet2"><div class="ask"><h3>누가 세상을 바꿀 것인가?</h3><p class="lead">WHO는 이 질문의 대답이 될 수 있도록, ‘세상을 바꿀 동아리’라는 뜻을 담은 이름입니다.</p><p>신입생을 위한 코딩 멘토링과 프로젝트를 위한 기본 멘토링을 하고 있습니다. 더 나아가 매년 프로젝트 대회인 ‘아이디어 해커톤’을 주최합니다.</p><p>선후배가 활발하게 교류하고 함께 활동하며 동아리원 간의 친목도 다지고 있습니다.</p></div>
+<h3>WHO 한눈에 보기</h3><dl id="infoW"></dl><button class="onward" type="button" data-next="0">H 키캡으로 이어 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 8h13M9.500 3l5 5-5 5"/></svg></button></div>
 </section>
 <!-- H: 성장의 계단 -->
 <section class="inside clear" id="in1" role="dialog" aria-modal="true" aria-labelledby="inh1">
@@ -367,7 +369,7 @@ const FOOT={room:'공과대학 7호관 지하 7007-1호',discord:'',instagram:'h
  github:'https://github.com/who-club/who-club.github.io'};
 // W, O 자세한 내용. 따옴표 안을 채우면 화면에 나오고, 비워두면 "입력 예정" 칸이 보인다
 const INFO={
- W:[['소속 학교','전북대학교'],['소속 학과','컴퓨터인공지능학부'],['동아리 목적','함께 배우고 도전하며 새로운 가능성을 만드는 것'],['운영진','전진표 회장 외 6명'],['활동 인원','100+명']],
+ W:[['소속 학교','전북대학교'],['소속 학과','컴퓨터인공지능학부'],['동아리 목적','친목 활동을 앞세우고, 그것을 발판 삼아 다양한 개발 활동을 경험하는 것'],['운영진','전진표 회장 외 6명'],['활동 인원','100+명']],
  O:{ // kind: web, pcgame, folio 는 노트북 하나에 크게, phone 은 휴대폰과 함께, desktop 과 game 은 글자 그림용. image: 화면 사진, link: 자세히 볼 주소
   projects:[ // note 는 작은 글씨, link 를 넣으면 "열어 보기" 버튼이 생긴다
    {name:'JBNU 빈강',tag:'웹 서비스',kind:'web',image:WHO_IMG.bingang,link:'',desc:'전북대학교 전주캠퍼스에서 지금 비어 있는 강의실을 한눈에 보여주는 서비스입니다. 캠퍼스 3D 지도를 돌려 보면서, 수강편람 시간표를 기준으로 비어 있는 강의실이 몇 곳인지 바로 확인할 수 있습니다.',note:'비공식 학생 프로젝트이며 학교 공식 서비스가 아닙니다. 지도 © OpenStreetMap 기여자'},
