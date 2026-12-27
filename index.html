@@ -89,15 +89,13 @@ h2{margin:0;font-weight:750;line-height:1.08;letter-spacing:-.035em;font-size:cl
 .last .txt{position:absolute;left:16px;right:16px;text-align:center}
 .last h2{font-size:clamp(34px,min(4vw,8vh),72px)}.last .txt p{margin:.55em 0 0;color:#5f5a6b;font-size:clamp(17px,1.4vw,24px)}
 #enter,#peek{position:absolute;pointer-events:auto;border-radius:26px;touch-action:manipulation}
-#enter::before,#enter::after,#peek::before,#peek::after{content:"";position:absolute;inset:0;border-radius:34px;border:2.5px solid #a48bff;opacity:0;animation:wavein 2.6s infinite cubic-bezier(.2,.6,.4,1)}#enter::after,#peek::after{animation-delay:.45s;border-color:#ff9be6}
-@keyframes wavein{0%{transform:scale(.98);opacity:0}18%{opacity:.75}80%,100%{transform:scale(1.13,1.3);opacity:0}}
 .hand{position:absolute;right:10%;bottom:-6%;width:clamp(44px,4.4vw,70px);animation:tap 2.6s infinite ease-in-out;filter:drop-shadow(0 6px 10px #4b3a8a40)}
 @keyframes tap{0%,100%{transform:translate(8px,12px)}14%,22%{transform:translate(-4px,-6px) scale(.9)}40%{transform:translate(8px,12px)}}
 .tip{display:inline-flex;align-items:center;gap:10px;margin:clamp(16px,2.6vh,28px) auto 0;padding:12px 22px;border-radius:28px;background:#fffc;box-shadow:0 8px 28px #7f6bb52b;font-size:clamp(15px,1.1vw,18px);font-weight:500;color:#3b3450;line-height:1.45;text-wrap:balance}
 .tip kbd{font:600 .92em Inter,sans-serif;padding:3px 9px 4px;border-radius:7px;background:#fff;border:1.5px solid #cfc3f5;border-bottom-width:3.5px;white-space:nowrap}
 .fine{display:none}@media (hover:hover) and (pointer:fine){.fine{display:inline}.touch{display:none}}
-#peek{visibility:hidden}#peek::before,#peek::after{inset:3% 5% 0;animation-name:wavesq}@keyframes wavesq{0%{transform:scale(.96);opacity:0}18%{opacity:.7}80%,100%{transform:scale(1.16);opacity:0}}#peek .hand{right:14%;bottom:8%}
-.going #enter::before,.going #enter::after,.going #enter .hand{display:none}
+#peek{visibility:hidden}#peek .hand{right:14%;bottom:8%}
+.going #enter .hand{display:none}
 /* 6. 멤버: 키캡이 모여 하나의 키보드가 된다 */
 .team{position:absolute;inset:clamp(82px,12.4vh,130px) 16px auto;text-align:center;visibility:hidden;pointer-events:none}.team .eye{letter-spacing:.06em;font-weight:500;color:#6f6a7c;font-size:clamp(14px,1.1vw,18px)}.team .eye span{margin:0}.team h2{margin-top:.12em;font-size:clamp(36px,min(4.2vw,7.6vh),76px)}.team>p:last-child{margin:.5em 0 0;color:#5f5a6b;font-size:clamp(16px,1.25vw,21px)}
 .teamfoot{position:absolute;inset:auto 16px max(16px,env(safe-area-inset-bottom,0px));text-align:center;visibility:hidden;pointer-events:none;color:#5f5a6b}.teamfoot p{margin:0;font-size:clamp(16px,1.15vw,19px)}.teamfoot small{font-size:15px;color:#6f6a7c}#tojoin{display:grid;place-content:center;width:56px;height:36px;margin:2px auto -8px;pointer-events:auto;color:#8a7fb5;animation:nod 2.4s infinite ease-in-out}#tojoin svg{width:26px;height:26px}
@@ -441,7 +439,7 @@ for(const k of ['discord','instagram','home','github']){const a=$('so-'+k);if(FO
 let fire=null,dive=null; // ENTER 를 누르면 실행할 일 (3D 가 준비되면 바뀐다)
 
 const start=()=>{
-const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,stencil:true,powerPreference:'high-performance'});
 R.autoClear=false;R.outputColorSpace=T.LinearSRGBColorSpace;
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,10,20000),rgb=h=>new T.Vector3(...[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
 const common={uTime:{value:0},uPt:{value:new T.Vector2()},uDepth:{value:1}};
@@ -652,6 +650,12 @@ const teamFrame=(t,dt,still,P,now)=>{const flo=still?0:1,on=s>9.3&&s<12.85,eb=ss
  const c=mo>=0?crew[mo].tint[1]:null;v3.set(.93,.90,1);if(c)v3.lerp(c,vo*.55);bgU.uGc.value.lerp(v3,seat);bgU.uG.value.set(mix(P.x,mix(A3.cx,spotM.x,vo),seat),mix(P.y,mix(A3.cy,spotM.y,vo),seat),mix(P.size*.75,mix(A3.bw*.62,spotM.w*1.5,vo),seat),mix(bgU.uG.value.w,.85*ss(9.3,10.2,s),seat))};
 N.q0=new T.Quaternion().setFromEuler(new T.Euler(-.8,.7,.6));N.home=false;
 const enterBox=()=>{const b=$('enter').style;['left','top','width','height'].forEach((k,i)=>b[k]=N.r0[i]+'px')};
+
+// ==== 키캡 모양 그대로 퍼지는 빛: 조금 부풀린 키캡의 겉 테두리만 그린다 (안쪽은 스텐실로 도려낸다) ====
+const hull=(geo,hx,hy)=>['#8f6dff','#ff86dc'].map((col,i)=>[true,false].map(mask=>{const m=mesh(geo,new T.ShaderMaterial({depthTest:false,depthWrite:false,colorWrite:!mask,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,stencilWrite:true,stencilRef:i+1,stencilFunc:mask?T.AlwaysStencilFunc:T.NotEqualStencilFunc,stencilZPass:T.ReplaceStencilOp,
+ uniforms:{uK:{value:0},uA:{value:0},uCol:{value:rgb(col)},uH:{value:new T.Vector2(hx,hy)}},vertexShader:`uniform float uK;uniform vec2 uH;void main(){vec3 q=position;q.xy*=1.+uK/uH;q.z=(q.z-56.)*(1.+uK/160.)+56.;gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`,fragmentShader:`uniform vec3 uCol;uniform float uA;void main(){gl_FragColor=vec4(uCol,uA);}`}),.4+i*.02+(mask?0:.01));m.visible=false;return m}));
+const waveK=hull(solid(shape(160,160,2,2),true),160,160),waveE=hull(solid(shape(330,150,4,2),true),330,150);
+const ripple=(G,M,on,since)=>G.forEach(([a,b],i)=>{const p=(since-330-i*230)/1550,v=on&&p>0&&p<1;a.visible=b.visible=v;if(!v)return;for(const m of [a,b]){m.position.copy(M.position);m.quaternion.copy(M.quaternion);m.scale.copy(M.scale)}const k=(1-(1-p)**2.4)*44,px=1/(M.scale.x*S);a.material.uniforms.uK.value=Math.max(0,k-(3.4-2*p)*px);b.material.uniforms.uK.value=k;b.material.uniforms.uA.value=.9*(1-p)**1.3*ss(0,.06,p)});
 
 // ==== 무지갯빛 유리: 고리, 원판, 방울 ====
 const glass=kind=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{...common,uKind:{value:kind},uFade:{value:1},uAll:{value:0},uOff:{value:rnd()}},
@@ -971,6 +975,7 @@ const frame=now=>{
  if(cur3>=0&&dk<0&&!still&&now>demo3+2600){demo3=now;setTimeout(()=>{if(dk<0&&now3>=0)KEYS[now3].pv+=9},330)}
  if(dk>=0){const e=$('in'+dk).style,o=ss(.2,.75,iv),vl=dv<1?ss(.76,1,dv):1-ss(0,.5,iv);e.visibility=dv>=1?'visible':'hidden';e.opacity=o.toFixed(3);$('veil').style.visibility=vl>0?'visible':'hidden';$('veil').style.opacity=vl.toFixed(3);$('head').style.opacity=1-ss(.2,.6,dv);$('head').style.visibility=dv>.6?'hidden':'visible';
   if(dv>=1&&dd>0&&inOn<0)entered(dk);if(iv>=1&&dd>0)dd=0;if(dv<=0&&dd<0){e.visibility='hidden';dk=-1;dd=0;demo3=now;const f=then;then=null;if(f)f();else $('peek').focus({preventScroll:true})}}
+ ripple(waveK,KEYS[Math.max(0,cur3)].mesh,cur3>=0&&dk<0&&!still,now-demo3);ripple(waveE,N.mesh,s>12.95&&go<0&&!still&&demo>0,now-demo);
  show('do',ss(6.7,7.3,s)*(s<10.1?1:0),`translate(${slide.toFixed(1)}px,${((1-ss(6.7,7.3,s))*30).toFixed(1)}px)`);
  const le=ss(12.45,13,s);show('last',(s>12.3?1:0)*(1-clamp(bt*3)));$('lasttxt').style.opacity=le.toFixed(3);$('lasttxt').style.transform=`translateY(${((1-le)*36).toFixed(1)}px)`;$('enter').style.visibility=s>12.75?'':'hidden';stage.classList.toggle('going',go>=0||s<12.95);
  const cur=s<1.5?'n-home':s<6.7?'n-about':s<9.6?'n-act':s<12.3?'n-mem':'';for(const id of ['n-home','n-about','n-act','n-mem'])$(id).toggleAttribute('aria-current',id===cur);
