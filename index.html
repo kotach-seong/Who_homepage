@@ -890,7 +890,7 @@ const build=()=>{const r=cv.getBoundingClientRect();if(!r.width||!r.height)retur
  // 활동 카드 배치
  const db=$('do').offsetTop+$('do').offsetHeight,gap=phone?10:Math.min(26,W*.018),cw=phone?(W-32-gap*2)/3:Math.min(W*.25,440,(H-db)*.86/.93),ch=cw*(phone?1.42:.93),yc=H/2-(db+(H-db)*(phone?.37:.46));
  cards=[-1,0,1].map(i=>({x:i*(cw+gap),y:yc,w:cw,h:ch}));
- const L=phone?{x:-W*.17,y:H*.17,size:Math.min(W*.70,H*.40)}:{x:-W*.262,y:-H*.015,size:Math.min(W*.325,H*.60)},zo=phone?1.2:1.46,far=phone?1.05:.85;spot=L;{const b=$('peek').style;b.width=b.height=L.size+'px';b.left=W/2+L.x-L.size/2+'px';b.top=H/2-L.y-L.size/2+'px'}
+ const L=phone?{x:0,y:H*.17,size:Math.min(W*.70,H*.40)}:{x:-W*.262,y:-H*.015,size:Math.min(W*.325,H*.60)},zo=phone?1.2:1.46,far=phone?1.05:.85;spot=L;{const b=$('peek').style;b.width=b.height=L.size+'px';b.left=W/2+L.x-L.size/2+'px';b.top=H/2-L.y-L.size/2+'px'}
  KEYS.forEach((K,i)=>{const m={x:K.at[0]*S,y:(yo+K.at[1])*S,size:320*S,tilt:-52,roll:K.roll,yaw:K.yaw,spin:0},n={...m,x:m.x*zo,y:K.at[1]*S*zo+(phone?H*.03:0),size:m.size*zo,tilt:-37},dir=[1,-1,1][i];
   const at={...L,tilt:-25,roll:[13,-9,11][i],yaw:[3,-3,3][i],spin:0},at2={...at,size:at.size*1.05,roll:at.roll-4*dir,tilt:-22},C=cards[i],k={x:C.x,y:C.y+C.h*(phone?.14:.13),size:C.w*(phone?.66:.52),tilt:-20,roll:0,yaw:0,spin:0};
   const right={x:W*far,y:-H*.22,size:L.size*.9,tilt:-20,roll:-46,yaw:0,spin:.9},left={x:-W*far-L.size*.2,y:H*.2,size:L.size*.95,tilt:-20,roll:48,yaw:0,spin:-.9},low={...left,x:-W*.8,y:-H*.25,size:k.size*1.2,roll:-30};
